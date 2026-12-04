@@ -1,3 +1,4 @@
+import os
 import re
 import uuid
 from pathlib import Path
@@ -10,13 +11,12 @@ from pydantic import BaseModel, Field
 
 from app.observability import initialize
 from app.demo_context import principal, Principal
-from app.cloud import client
 from app.config import settings
 from app.db import connection, audit
 from app.rag import chat
 from app.guardrails import check_input, classify_input
 from app.memory import history, save_turn, list_messages
-from worker.ingest import process_s3_key
+from worker.ingest import process_s3_key, storage_client
 
 
 initialize()
@@ -56,10 +56,10 @@ class Feedback(BaseModel):
 @app.get('/', response_class=HTMLResponse)
 def home(request: Request):
     return templates.TemplateResponse(
+        request,
         'index.html',
         {
-            'request': request,
-            'region': settings().aws_region,
+            'region': settings().backblaze_region,
             'mode': 'single-workspace demo',
         },
     )
@@ -125,11 +125,15 @@ def create_upload(body: Upload, p: Principal = Depends(principal)):
             {'document_id': doc_id},
         )
 
-    # Browser PUTs to S3; a separate completion request triggers synchronous ingestion.
-    url = client('s3').generate_presigned_url(
+    bucket = os.getenv('BACKBLAZE_BUCKET_NAME')
+    if not bucket:
+        raise HTTPException(500, 'BACKBLAZE_BUCKET_NAME is missing')
+
+    # Browser PUTs to Backblaze B2 S3; a separate completion request triggers synchronous ingestion.
+    url = storage_client().generate_presigned_url(
         'put_object',
         Params={
-            'Bucket': settings().s3_bucket,
+            'Bucket': bucket,
             'Key': key,
             'ContentType': 'application/octet-stream',
         },
