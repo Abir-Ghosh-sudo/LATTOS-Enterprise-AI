@@ -54,3 +54,8 @@ class Settings(BaseSettings):
     min_relevance: float=0.25
     hitl_enabled: bool=True
     memory_turns:int=6
+
+
+@lru_cache
+def settings() -> Settings:
+    return Settings()
