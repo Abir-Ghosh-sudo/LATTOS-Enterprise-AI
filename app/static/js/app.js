@@ -218,6 +218,7 @@ $('chatForm').onsubmit = async e => {
     addMessage('Searching approved documents...', 'assistant');
 
     const loading = $('messages').lastElementChild;
+    loading.classList.add('is-loading');
 
     try {
         const r = await api('/api/chat', {
@@ -228,6 +229,7 @@ $('chatForm').onsubmit = async e => {
             }),
         });
 
+        loading.classList.remove('is-loading');
         loading.remove();
 
         addMessage(r.answer, 'assistant', r.sources);
