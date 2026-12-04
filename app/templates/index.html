@@ -1,0 +1,268 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>LATTOS | Enterprise AI</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/styles.css?v=lattos-dark-1"
+    >
+</head>
+
+<body>
+    <div class="shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">⬡</span>
+                <span class="logo-name">LATTOS</span>
+                <small>Enterprise AI</small>
+            </div>
+
+            <div class="eyebrow">WORKSPACE</div>
+
+            <nav class="navigation">
+                <button class="nav active" id="chatTab">
+                    <span>◈</span>
+                    Knowledge Chat
+                </button>
+
+                <button class="nav" id="docsTab">
+                    <span>▤</span>
+                    Documents
+                </button>
+
+                <button class="nav" id="approvalTab">
+                    <span>✓</span>
+                    Approvals
+                </button>
+
+                <button class="nav" id="adminTab">
+                    <span>◫</span>
+                    Metrics
+                </button>
+            </nav>
+
+            <div class="sidebottom">
+                <span class="status-dot"></span>
+                Single Workspace Demo
+                <small>Enterprise Knowledge System</small>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div class="header-content">
+                    <span class="eyebrow">
+                        LATTOS / ENTERPRISE WORKSPACE
+                    </span>
+
+                    <h1 id="heading">
+                        Ask your organization's knowledge
+                    </h1>
+                </div>
+
+                <div class="header-status">
+                    <span class="status-dot"></span>
+                    Cloudflare AI
+                </div>
+
+            </header>
+
+
+            <!-- Knowledge Chat -->
+            <section id="chatView" class="panel chat-panel">
+
+                <div class="hero">
+
+                    <div class="spark">✦</div>
+
+                    <span class="eyebrow">
+                        INTELLIGENT KNOWLEDGE ASSISTANT
+                    </span>
+
+                    <h2>
+                        What can I help you find?
+                    </h2>
+
+                    <p>
+                        Search your organization's knowledge.
+                        Get evidence-backed answers from your
+                        authorized documents.
+                    </p>
+
+                    <div class="suggestions">
+
+                        <button data-q="What is our leave policy?">
+                            Leave policy ↗
+                        </button>
+
+                        <button data-q="Summarize the onboarding process">
+                            Onboarding ↗
+                        </button>
+
+                        <button data-q="What are the IT security rules?">
+                            IT security ↗
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="conversation-toolbar">
+                    <button type="button" id="newChat">
+                        + New conversation
+                    </button>
+                </div>
+
+
+                <div id="messages" aria-live="polite"></div>
+
+
+                <!-- Chat Composer -->
+                <form id="chatForm" class="composer">
+
+                    <textarea
+                        id="question"
+                        rows="2"
+                        placeholder="Ask a question about company knowledge..."
+                        required
+                    ></textarea>
+
+                    <button type="submit">
+                        Send ↗
+                    </button>
+
+                </form>
+
+                <div class="hint">
+                    AI-generated answers may be inaccurate.
+                    Verify source passages before taking action.
+                </div>
+
+            </section>
+
+
+            <!-- Documents -->
+            <section id="docsView" class="panel hidden">
+
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">KNOWLEDGE MANAGEMENT</span>
+                        <h2>Knowledge Library</h2>
+
+                        <p>
+                            Upload and manage your organization's
+                            knowledge documents.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">↑</div>
+
+                    <h3>Upload your documents</h3>
+
+                    <p>
+                        Supported formats: PDF, DOCX, TXT and Markdown.
+                        Use non-sensitive demo documents only.
+                    </p>
+
+                    <form id="uploadForm">
+
+                        <input
+                            id="file"
+                            type="file"
+                            accept=".pdf,.docx,.txt,.md"
+                            required
+                        >
+
+                        <button type="submit">
+                            Upload document ↗
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div id="docs"></div>
+
+            </section>
+
+
+            <!-- Approvals -->
+            <section id="approvalView" class="panel hidden">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">HUMAN OVERSIGHT</span>
+
+                        <h2>Approval Center</h2>
+
+                        <p>
+                            Review and manage pending administrator
+                            approval requests.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshApprovals"
+                    >
+                        Refresh ↻
+                    </button>
+
+                </div>
+
+                <div id="approvalSummary" role="status"></div>
+
+                <div id="approvalList" aria-live="polite"></div>
+
+            </section>
+
+
+            <!-- Admin Metrics -->
+            <section id="adminView" class="panel hidden">
+
+                <span class="eyebrow">SYSTEM OVERVIEW</span>
+
+                <h2>Workspace Metrics</h2>
+
+                <pre id="metrics">Loading metrics...</pre>
+
+                <h2>Guardrail Events</h2>
+
+                <pre id="guardrailMetrics">
+Loading guardrail metrics...
+                </pre>
+
+            </section>
+
+
+            <!-- Notifications -->
+            <div id="toast" role="status"></div>
+
+        </main>
+
+    </div>
+
+
+    <script src="/static/js/app.js?v=lattos-dark-1"></script>
+
+</body>
+</html>
