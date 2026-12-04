@@ -370,3 +370,38 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Motion-enhanced interaction states */
+.sidebar, .topbar, .hero, .conversation-toolbar, .composer, .header-status,
+.nav, .message, .approval-card, #docs > div, #toast {
+  will-change: transform, opacity;
+}
+.nav, .suggestions button, .composer button, #uploadForm button,
+#newChat, .section-header button, .approval-actions button {
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav:active, .suggestions button:active, .composer button:active,
+#uploadForm button:active, #newChat:active {
+  filter: brightness(1.08);
+}
+.hero .spark {
+  animation: lattos-spark-breathe 4.8s ease-in-out infinite;
+}
+@keyframes lattos-spark-breathe {
+  0%, 100% { box-shadow: 0 12px 38px rgba(0,0,0,.22), 0 0 0 0 rgba(115,189,145,0); }
+  50% { box-shadow: 0 12px 38px rgba(0,0,0,.22), 0 0 0 9px rgba(115,189,145,.035); }
+}
+.message.is-loading {
+  background-image: linear-gradient(100deg, transparent 25%, rgba(166,215,182,.055) 50%, transparent 75%);
+  background-size: 220% 100%;
+  animation: lattos-loading-sheen 1.8s ease-in-out infinite;
+}
+@keyframes lattos-loading-sheen {
+  from { background-position: 100% 0; }
+  to { background-position: -120% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .spark, .message.is-loading { animation: none !important; }
+}

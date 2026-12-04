@@ -1,3 +1,51 @@
+// Motion-powered micro-interactions for the vanilla JavaScript workspace.
+let motionAnimate = () => {};
+let motionStagger = (delay) => () => delay;
+
+try {
+    const motion = await import('https://cdn.jsdelivr.net/npm/motion@15.0.0/+esm');
+    motionAnimate = motion.animate;
+    motionStagger = motion.stagger;
+} catch (error) {
+    console.warn('Motion CDN unavailable; workspace will use its CSS fallbacks.', error);
+}
+
+function animateEntrance(target, delay = 0) {
+    motionAnimate(target, { opacity: [0, 1], y: [14, 0] }, {
+        duration: 0.55,
+        delay: motionStagger(0.065, { startDelay: delay }),
+        ease: 'easeOut'
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    animateEntrance('.sidebar');
+    animateEntrance('.topbar', 0.08);
+    animateEntrance('.hero > *', 0.12);
+    animateEntrance('.conversation-toolbar', 0.2);
+    animateEntrance('.composer', 0.24);
+    animateEntrance('.header-status', 0.16);
+    animateEntrance('.nav', 0.1);
+});
+
+// Gentle press feedback, delegated so dynamically-created buttons are included.
+document.addEventListener('pointerdown', event => {
+    const button = event.target.closest('button');
+    if (button && !button.disabled) {
+        motionAnimate(button, { scale: 0.97 }, {
+            type: 'spring', stiffness: 520, damping: 25, duration: 0.16
+        });
+    }
+});
+document.addEventListener('pointerup', event => {
+    const button = event.target.closest('button');
+    if (button) {
+        motionAnimate(button, { scale: 1 }, {
+            type: 'spring', stiffness: 420, damping: 20
+        });
+    }
+});
+
 
 // Simple single-workspace UI. No login, tokens, or user accounts.
 
@@ -28,10 +76,14 @@ const toast = msg => {
 
     el.textContent = msg;
     el.style.display = 'block';
+    motionAnimate(el, { opacity: [0, 1], y: [12, 0], scale: [0.98, 1] }, {
+        duration: 0.28, type: 'spring', stiffness: 340, damping: 26
+    });
 
     setTimeout(() => {
-        el.style.display = 'none';
-    }, 4000);
+        motionAnimate(el, { opacity: 0, y: 8 }, { duration: 0.2 });
+        setTimeout(() => { el.style.display = 'none'; }, 220);
+    }, 3800);
 };
 
 
@@ -66,6 +118,13 @@ function view(name) {
         approval: 'Approval requests',
         admin: 'Operational overview',
     }[name];
+
+    const activePanel = $(name + 'View');
+    if (activePanel) {
+        motionAnimate(activePanel, {
+            opacity: [0, 1], y: [13, 0], scale: [0.995, 1]
+        }, { duration: 0.38, ease: 'easeOut' });
+    }
 
     if (name === 'docs') loadDocs();
     if (name === 'admin') loadMetrics();
@@ -132,6 +191,11 @@ function addMessage(content, kind, sources = []) {
     }
 
     $('messages').append(el);
+    motionAnimate(el, {
+        opacity: [0, 1],
+        x: kind === 'user' ? [16, 0] : [-16, 0],
+        y: [8, 0]
+    }, { duration: 0.34, ease: 'easeOut' });
 
     $('messages').scrollTo({
         top: $('messages').scrollHeight,
@@ -206,6 +270,9 @@ async function loadDocs() {
                 return row;
             })
         );
+        motionAnimate('#docs > div', { opacity: [0, 1], y: [10, 0] }, {
+            duration: 0.32, delay: motionStagger(0.055), ease: 'easeOut'
+        });
 
     } catch (e) {
         $('docs').textContent = e.message;
@@ -410,6 +477,9 @@ async function loadApprovals() {
             }
 
             root.append(card);
+            motionAnimate(card, { opacity: [0, 1], y: [12, 0] }, {
+                duration: 0.3, ease: 'easeOut'
+            });
         }
 
     } catch (e) {
