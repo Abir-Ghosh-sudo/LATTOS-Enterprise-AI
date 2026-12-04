@@ -126,6 +126,7 @@ Create a local `.env` file in the project root. Never commit real credentials.
 | `BACKBLAZE_KEY_ID` | Backblaze B2 application key ID |
 | `BACKBLAZE_APPLICATION_KEY` | Backblaze B2 application key |
 | `BACKBLAZE_REGION` | B2 S3 region, e.g. `us-east-005` |
+| `SUPABASE_S3_ENDPOINT`, `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY` | Legacy S3-compatible settings still declared as required by the current Settings class; provide placeholders/valid values until that config is cleaned up |
 | `BACKBLAZE_BUCKET_NAME` | Bucket used for uploaded documents |
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare Workers AI API token |
@@ -176,7 +177,7 @@ Health endpoints:
 | POST | `/api/documents/complete` | Complete upload and trigger ingestion |
 | GET | `/api/documents` | List accessible documents |
 | POST | `/api/chat` | Ask a knowledge question |
-| GET | `/api/conversations/{id}/messages` | Retrieve conversation messages |
+| GET | `/api/conversations/{conversation_id}/messages` | Retrieve conversation messages |
 | POST | `/api/feedback` | Submit answer feedback |
 | GET | `/api/admin/metrics` | Workspace metrics |
 | GET | `/api/admin/guardrails` | Guardrail metrics |
