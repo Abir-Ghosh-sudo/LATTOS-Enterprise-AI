@@ -1,7 +1,5 @@
-
 from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
 
 class Settings(BaseSettings):
 
@@ -12,50 +10,47 @@ class Settings(BaseSettings):
     )
 
     # Backblaze
-    BACKBLAZE_KEY_ID: str
-    BACKBLAZE_APPLICATION_KEY: str
-    BACKBLAZE_REGION: str = "us-east-005"
+    backblaze_key_id: str
+    backblaze_application_key: str
+    backblaze_region: str = "us-east-005"
 
     # Cloudflare
-    CLOUDFLARE_ACCOUNT_ID: str
-    CLOUDFLARE_API_TOKEN: str
+    cloudflare_account_id: str
+    cloudflare_api_token: str
 
     # Embedding
-    EMBEDDING_PROVIDER: str = "cloudflare"
-    EMBEDDING_MODEL: str = "@cf/baai/bge-m3"
-    EMBED_DIM: int = 1024
+    embedding_provider: str = "cloudflare"
+    embedding_model: str = "@cf/baai/bge-m3"
+    embed_dim: int = 1024
+    max_upload_bytes: int = 10485760
 
     # Chat
-    CHAT_PROVIDER: str = "cloudflare"
-    CHAT_MODEL: str = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    chat_provider: str = "cloudflare"
+    chat_model: str = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 
     # Supabase S3
-    SUPABASE_S3_ENDPOINT: str
-    SUPABASE_S3_REGION: str
-    SUPABASE_S3_ACCESS_KEY_ID: str
-    SUPABASE_S3_SECRET_ACCESS_KEY: str
+    supabase_s3_endpoint: str
+    supabase_s3_region: str
+    supabase_s3_access_key_id: str
+    supabase_s3_secret_access_key: str
 
     # Pinecone
-    PINECONE_API_KEY: str
-    PINECONE_INDEX_NAME: str = "lattos"
-    PINECONE_CLOUD: str = "aws"
-    PINECONE_REGION: str = "ap-south-1"
-    PINECONE_READY_TIMEOUT: int = 180
-    PINECONE_INDEX_HOST: str
+    pinecone_api_key: str
+    pinecone_index_name: str = "lattos"
+    pinecone_cloud: str = "aws"
+    pinecone_region: str = "ap-south-1"
+    pinecone_ready_timeout: int = 180
+    pinecone_index_host: str
 
     # Database
-    DATABASE_URL: str
+    database_url: str
 
     # RIUS
-    RIUS_API_KEY: str
-    RIUS_SERVICE_NAME: str = "lattos"
-    RIUS_DATABASE: bool = False
-    RIUS_CAPTURE_CONTENT: bool = False
+    rius_api_key: str
+    rius_service_name: str = "lattos"
+    rius_database: bool = False
+    rius_capture_content: bool = False
 
-
-@lru_cache()
-def get_settings() -> Settings:
-    return Settings()
-
-
-settings = get_settings()
+    min_relevance: float=0.25
+    hitl_enabled: bool=True
+    memory_turns:int=6
